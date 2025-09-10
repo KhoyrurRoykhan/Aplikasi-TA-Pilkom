@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Media Pembelajaran</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+        <style>
+          :root {
+            --black: #000000;
+            --mint: #c7ffe0;
+            --teal: #9dd5cf;
+            --light: #f5f5f5;
+          }
+      
+          body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--black);
+            display: flex;
+          }
+      
+          .sidebar {
+            width: 240px;
+            background: var(--black);
+            height: 100vh;
+            padding: 24px;
+            box-sizing: border-box;
+            position: sticky;
+            top: 0;
+            overflow-y: auto;
+            color: var(--mint);
+            border-right: 3px solid var(--teal);
+          }
+      
+          .sidebar h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--mint);
+          }
+      
+          .sidebar ul {
+            list-style: none;
+            padding: 0;
+          }
+      
+          .sidebar ul li {
+            margin-bottom: 12px;
+          }
+      
+          .sidebar ul li a {
+            color: var(--teal);
+            text-decoration: none;
+            display: block;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: 0.3s;
+          }
+      
+          .sidebar ul li a:hover {
+            background: var(--mint);
+            color: var(--black);
+          }
+      
+          .content {
+            flex: 1;
+            padding: 32px;
+          }
+      
+          .content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 24px;
+            color: var(--black);
+          }
+      
+          .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+          }
+      
+          .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            min-height: 180px;
+            border-left: 6px solid var(--teal);
+          }
+      
+          .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+          }
+      
+          .card h3 {
+            font-size: 16px;
+            margin: 0 0 14px;
+            text-align: left;
+            color: var(--black);
+          }
+      
+          .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+          }
+      
+          .author {
+            font-size: 13px;
+            color: #555;
+            text-align: left;
+            font-style: italic;
+          }
+      
+          .btn-view {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: var(--mint);
+            color: var(--black);
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            border: 1px solid var(--teal);
+          }
+      
+          .btn-view:hover {
+            background: var(--teal);
+            color: white;
+          }
+          .sidebar ul li a.active {
+            background: var(--mint);
+            color: var(--black);
+            font-weight: bold;
+            }
+
+        </style>
+      </head>
+<body>
+  <div class="sidebar">
+    <h2>Kategori</h2>
+    <ul>
+      <li><a href="#" onclick="showCategory('SD')">SD</a></li>
+      <li><a href="#" onclick="showCategory('SMP')">SMP</a></li>
+      <li><a href="#" onclick="showCategory('SMA')">SMA</a></li>
+      <li><a href="#" onclick="showCategory('SMK')">SMK</a></li>
+      <li><a href="#" onclick="showCategory('Lainnya')">Lainnya</a></li>
+    </ul>
+  </div>
+  <div class="content">
+    <h1>Daftar Media Pembelajaran</h1>
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <script>
+    const data = {
+  SD: [
+    { title: "Pengembangan Media Pembelajaran Berbasis Hypermedia Pada Materi Bilangan Bulat Dengan Metode Tutorial", author: "Erina Olty Cicilia Dewi", url: "https://bilanganbulat-sdkelas6.netlify.app/" },
+    { title: "Media Pembelajaran Interaktif untuk Materi Bilangan Pecahan Dengan Metode Tutorial", author: "Muhammad Syahied Abdillah", url: "https://bilanganpecahan.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Kecepatan Dan Debit Kelas IV", author: "Novia Sirlina Rahmah", url: "https://satuankecepatandebit.netlify.app/index.html" },
+    { title: "Media Pembelajaran Interaktif Berbasis Web pada Materi Statistika Kelas VI SD dengan Metode Drill and Practice", author: "Annisa Putri", url: "https://statistika-kelas6-sd.netlify.app/" },
+    { title: "Media Pembelajaran Interaktif Pada Materi Perbandingan Untuk Siswa SD Kelas V", author: "Ahmad Ramadhani", url: "https://app-perbandingan-sd.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Lingkaran Kelas VI", author: "Nadhir Madyan", url: "https://mediapembelajaranlingkarankelas6.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Luas Bangun Datar Dengan Metode Drill and Practice untuk Siswa SD Kelas V", author: "Hofifah", url: "https://luas-bangun-datar.netlify.app/" },
+    { title: "Media pembelajaran interaktif pada materi kalimat matematika dan perhitungan untuk kelas IV dengan metode tutorial", author: "Muhamad Egy Hartono Putra", url: "https://kalimatmatematikadanperhitungan.netlify.app/" },
+    { title: "Pengembangan Media Pembelajaran Interaktif Berbasis Web Topik Segi Banyak Beraturan dan Lingkaran untuk Kelas V Dengan Metode Drill and Practice", author: "Naily Arifah", url: "https://segi-beraturan-lingkaran.netlify.app/html/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Sifat-Sifat Bunyi Kelas IV", author: "Fathul Rahman", url: "https://aplikasi-bunyi.vercel.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Ekosistem Kelas V", author: "Muhammad Fikri", url: "https://ekosistem-kelas5sd.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Adaptasi Makhluk Hidup Untuk Siswa Kelas VI Dengan Metode Tutorial", author: "Khairunnisa", url: "https://adaptasi-makhluk-hidup-vi-sd.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Rasio Dan Diagram Kelas V SD Dengan Metode Drill And Practice", author: "Zakiah Drazad", url: "https://rasiodiagram.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Perubahan Wujud Benda Untuk Siswa Kelas V Dengan Metode Tutorial", author: "Nadiya Salsabila", url: "https://perubahanwujudbenda.netlify.app/" },
+    { title: "Media Interaktif untuk Materi Tumbuhan, Sumber Kehidupan di Bumi dengan Pendekatan Saintifik untuk Kelas IV SD", author: "Rizky Ahmad", url: "https://tumbuhansumberkehidupandibumi.netlify.app/" },
+    { title: "PENGEMBANGAN MEDIA PEMBELAJARAN INTERAKTIF BERBASIS WEB PADA MATERI MENGUBAH BENTUK ENERGI UNTUK KELAS IV SD DENGAN METODE TUTORIAL", author: "Muriyadi", url: "https://mengubahbentukenergi.netlify.app/" },
+    { title: "Media Interaktif Pada Tema 3 Benda di Sekitarku Kelas III dengan Pendekatan Saintifik", author: "Tiara Cahya Kumala", url: "https://bendadisekitarku.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Statistika Kelas IV", author: "Muhammad Fadli", url: "https://statistika4genap.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Hubungan Antar Garis Kelas IV", author: "Syifa Saputra Berlian", url: "https://hubungan-antargaris-kelas4sd-fix.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Bangun Ruang Kelas V", author: "Noor Lailani", url: "https://bangunruang-kelasvsd.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Skala Kelas V", author: "Muhammad Aditya Fauzan Sidik", url: "https://skalav.netlify.app/index.html" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Penyajian Data Kelas IV", author: "Nadianisa Noor Elsyafani", url: "https://pengolahandata-kelas4.netlify.app/dist/index.html" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Pengumpulan Dan Penyajian Data Kelas V", author: "Devie Zayrina", url: "https://pengolahandata.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Aproksimasi Kelas IV", author: "Devitha Putri", url: "https://aproksimasi.netlify.app/" },
+    { title: "Media Interaktif untuk Perkalian dan Pembagian Kelas 5 Vol 2 SD", author: "Muhammad Nasrudin", url: "https://perkalianpembagianpecahan.netlify.app/" },
+    { title: "Pengembangan Media Pembelajaran Interaktif Berbasis Web pada Mata Pelajaran Matematika Materi Perkalian dan pembagian Bilangan Desimal dengan Metode Drill and Practice Kelas IV", author: "Resti Nur Amallia", url: "https://perkaliandanpembagiandesimal-kelas-iv.netlify.app/" },
+    { title: "Pengembangan Media Pembelajaran Interaktif Berbasis Web Pada Materi Bilangan Kelas I SD Dengan Pendekatan Saintifik", author: "Maria Manurung", url: "https://bilangankelas1.netlify.app/" },
+    { title: "Media Pembelajaran Interaktif Berbasis Web pada materi penjumlahan dan pengurangan pecahan kelas V dengan metode drill and practice", author: "Annisa Apriliyanti", url: "https://operasipecahankelas5.netlify.app/" },
+    { title: "Media Interaktif untuk Materi Energi Dan Penggunaannya Kelas IV SD Dengan Metode Demonstrasi", author: "Ridha Ramadhani", url: "https://energi-penggunaannya.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Gaya Kelas IV", author: "M. Nor Alfisyahrin Firdaus", url: "https://gayakelas4ipa.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Zat Murni Dan Campuran Kelas V", author: "Muhammad Nuzhan Noor", url: "https://zatmurnidancampuran.netlify.app/" }
+  ],
+
+  SMP: [
+    { title: "Media Interaktif Menggunakan Model Problem Based Learning Materi Sistem Persamaan Linear Dua Variabel Kelas VIII", author: "Rossa Henny", url: "https://spldv-kelas8.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Persamaan Garis Lurus Kelas VIII", author: "Irliyanti", url: "https://garis-lurus.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Perpangkatan Dan Bentuk Angkar Kelas IX", author: "Muhammad Haikal Maulidan", url: "https://perpangkatan.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Fungsi Kuadrat Kelas IX", author: "Muhammad Drajat", url: "https://fungsikuadrat.github.io/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Bilangan Kelas VII", author: "Rizaldi Aprilian", url: "https://bilangansmp.github.io/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Sistem Koordinat Kelas VIII", author: "Faridah Munawarah", url: "https://sistemkoordinat.github.io/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Himpunan Kelas VII", author: "Nur Anisa Fitriani", url: "https://himpunan.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Bentuk Aljabar Kelas VII", author: "Muhammad Ridhani", url: "https://bentukaljabar.github.io/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Himpunan Kelas VII", author: "Indah Ayu Pebrina", url: "https://belajarhimpunan.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Relasi Dan Fungsi Kelas VIII", author: "Suedati Amalia", url: "https://relasifungsimatematikasmp.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Persamaan Dan Pertidaksamaan Linear Satu Variabel Kelas VII", author: "Siti Aisyah", url: "https://persamaanliniersatuvariabel.github.io/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Persamaan Kuadrat Kelas IX", author: "Yulia Rakhfah", url: "https://persamaankuadrat.github.io/" },
+    { title: "Media Pembelajaran Interakrif Berbasis Web pada Materi Persamaan dan Pertidaksamaan Linear Satu Variabel kelas VII Berkonteks Lahan Basah dengan Metode Drill and Practice", author: "Calista Ramadhan", url: "https://persamaandanpertidaksamaan.netlify.app/index.html" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Suhu Dan Kalor Kelas VII", author: "Erlyani Utami", url: "https://suhukalor.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Klasifikasi Makhluk Hidup Kelas VII", author: "Muhammad Alpian", url: "https://classific.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Sistem Gerak Pada Tumbuhan Kelas VIII", author: "Suci Rahayu", url: "https://siget.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Sistem Pencernaan Manusia Kelas VIII", author: "Mustika Nur Oktaviani", url: "https://sistempencernaanmanusia.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Struktur Dan Fungsi Tumbuhan Kelas VIII", author: "Endang Purwaningsih", url: "https://strukturfungsiitumbuhaan.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Energi Dan Daya Listrik Kelas IX", author: "Mila Erlina", url: "https://materienergidandayalistrik9.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Klasifikasi Dan Perubahannya Kelas VII", author: "Widodo Setio Sejati", url: "https://klasifikasimateri.github.io/" },
+    { title: "Media Interaktif Dalam Pembelajaran Energi Dalam Sistem Kehidupan Dengan Menggunakan Metode Simulasi Untuk SMP Kelas VII", author: "Rahmat Faisal", url: "https://energidalamsistemkehidupan.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Objek IPA Dan Pengamatannya Kelas VII Dengan Metode Tutorial", author: "Herdi Aulia", url: "https://objekipadanpengamatannya.github.io/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Listrik Statis Kelas IX", author: "Arief Permana", url: "https://listrikstatis.github.io/" },
+    { title: "Pengembangan Media Pembelajaran Interaktif IPA Berbasis Web Pada Materi Gerak Benda Untuk Siswa SMP Kelas VIII Dengan Model Problem Based Learning", author: "Riva Novia", url: "https://gerakbendaa.netlify.app/index.html" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Perkembangbiakan Tumbuhan Dan Hewan Kelas IX", author: "Marlina", url: "https://tumbuhan-dan-hewan.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Konsep Gerak Untuk Siswa SMP Kelas VIII Dengan Metode Drill And Practice", author: "Nisrina Rana Syifa", url: "https://mediapengukuran.web.app/login.html" },
+    { title: "Media Interaktif Berbasis Web topik Struktur Bumi dan Perkembanggannya untuk SMP Kelas VIII", author: "Esty Hairina", url: "https://struktur-bumi-dan-perkembangannya.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Statistika Kelas VIII", author: "Nara Augustin", url: "https://statistika-smp.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Bangun Ruang Sisi Lengkung Kelas IX", author: "Aziza Nasrina", url: "https://sisilengkung.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Garis Dan Sudut Kelas VII", author: "Syarif Hidayatullah", url: "https://media-garis-dan-sudut.netlify.app/" },
+    { title: "Pengembangan Media Pembelajaran Materi Perbandingan Berbasis Video Di SMP", author: "Mardatilah", url: "https://byratio.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Statistika Kelas VIII", author: "Syahril Hanla Azis", url: "https://ia-statistics.syahrilhanla.com/" },
+    { title: "Media Interaktif Pada Materi Bangun Ruangan Sisi Datar Untuk Kelas VIII Dengan Metode Drill And Practice", author: "Hairina", url: "https://bangunruangsisidatar.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Sistem Ekskresi Kelas VIII", author: "Mardiana", url: "https://sistem-ekskresi-manusia.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Pemanasan Global Kelas VII", author: "Yulia Rafi Ah", url: "https://pemanasanglobal.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Sistem Organisasi Kehidupan Kelas VII", author: "Rahmadaniah", url: "https://sistem-organisasi-kehidupan.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Struktur Dan Lapisan Atmosfer Bumi Kelas VII", author: "Elinda Nia Novita", url: "https://lapisanbumi.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Kemagnetan Kelas IX", author: "M. Kamal", url: "https://kemagnetan.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Kemagnetan Kelas IX", author: "Muhammad Alfian Firdaus", url: "https://kemagnetan.github.io/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Tekanan Kelas VIII", author: "Siti Mashitah", url: "https://belajar-bahasainggris.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Interaksi Makhluk Hidup Dengan Lingkungannya Kelas VII", author: "Siti Fatimah", url: "https://mediaipa-interaksimakhlukhidupp.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Getaran Dan Gelombang Kelas VIII", author: "Fitri Al Hamimi", url: "https://getaran1.netlify.app/" }
+  ],
+
+  SMA: [
+    { title: "Media Interaktif Untuk Pembelajaran Topik Matriks Kelas XII SMA", author: "Rakhmat Khaidir", url: "https://matrix.rakhmatkhaidir.my.id/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Program Linear Dua Variabel Kelas XI", author: "Renaldi Al Amin", url: "https://project-skripsi-94902.web.app/" },
+    { title: "Media Interaktif Materi Teorema Pythagoras Dengan Metode Problem Based Learning Untuk Siswa Kelas VIII", author: "Rohani", url: "" },
+    { title: "Media Interaktif Pada Materi Integral Kelas XI Dengan Metode Drill And Practice", author: "Abdul Azis", url: "https://mediaintegral.netlify.app/" },
+    { title: "Media Pembelajaran Interaktif Berbasis Web Pada Materi Pengetahuan Dasar Pemetaan Di Kelas X SMA", author: "Eka Margita", url: "" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Virus Kelas X", author: "Hanifah Nadia", url: "https://biologi-virus.netlify.app/" },
+    { title: "Pengembangan Media Interaktif Berbasis Web Pada Materi Fungi (Jamur) Menggunakan Metode Simulasi Untuk Kelas X", author: "Rika Kirana Aditiar", url: "https://fungi10.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Keanekaragaman Hayati Berorientasi Lahan Basah Untuk Siswa SMA Kelas X", author: "Amran", url: "https://keanekaragamanhayati.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Sistem Respirasi Pada Kelas XI SMA Dengan Metode Pembelajaran Drill And Practice", author: "Andi Amrullah", url: "https://sistem-respirasi-kelas-xi-sma.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Sistem Koordinasi Untuk Siswa Kelas XI SMA Dengan Metode Demonstrasi", author: "Muhammad Ridhoni", url: "https://sistemkoordinasiv6.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Jaringan Tumbuhan Dengan Metode Tutorial Untuk Siswa SMA Kelas XI", author: "Jarina Amellia", url: "https://jaringantumbuhan.netlify.app/" },
+    { title: "Media Pembelajaran Interaktif pada Materi Jaringan Hewan Biologi kelas XI", author: "Ahmad Firdaus", url: "https://jaringanhewan.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Sugesstions And Offers Kelas XI", author: "Dina Rahmadiani", url: "https://englishpaketc.netlify.app/" },
+    { title: "MEDIA PEMBELAJARAN INTERAKTIF BERBASIS WEB PADA MATERI GETARAN HARMONIS", author: "Muhammad Iqbal", url: "https://getaranharmonis.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Suhu Dan Kalor Untuk Siswa Kelas XI Dengan Pendekatan Contextual Teaching Learning", author: "Nurmalinda", url: "https://suhukalorapp.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Fluida Statis Untuk Siswa SMA Kelas XI Dengan Model Direct Instruction", author: "Misna Yanti", url: "https://fluidastatis.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Hukum-hukum Newton dengan metode Tutorial untuk Kelas X SMA", author: "Nurul Hikmah", url: "https://hukumnewton10.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Radiasi Elektromagnetik Untuk Siswa SMA Kelas XII Dengan Metode Tutorial", author: "Raisha Amirah", url: "https://radiasi-elektromagnetik.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Medan Magnetik Dengan Metode Demonstrasi Untuk Siswa SMA Kelas XII", author: "Riska Fauziah", url: "https://medanmagnetikkk.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Implus Dan Momentum Linear Untuk SMA Kelas X Dengan Metode Tutorial", author: "Ansyari Rahman", url: "https://motforedu.netlify.app/login.html" },
+    { title: "Media Interaktif Pada Mata Pelajaran Bahasa Jepang Materi Aisatsu Kelas X SMA Menggunakan Metode Drill And Practice", author: "Putri Yani", url: "https://aisatsubahasajepang10.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Hukum Dasar Kimia Untuk Kelas X SMA dengan Metode Direct Intruction", author: "Rika Aulia Sapitri", url: "https://hukumdasarkimia.netlify.app/" },
+    { title: "Media Interaktif Materi Objek IPA Dan Pengamatannya Untuk Siswa Kelas VII Dengan Metode Simulasi", author: "Zahratun Nisa", url: "https://mediafungsi.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Ekosistem Kelas X SMA dengan Metode Tutorial", author: "Mu Arif Nazarudinor", url: "https://ekosistemkelas10.netlify.app/" }
+  ],
+
+  SMK: [
+    { title: "Media Interaktif Untuk Pembelajaran Topik Perakitan Komputer Kelas X SMK", author: "Muhammad Febry Mahfuz", url: "https://rakitos.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik HTML Dasar Kelas XI RPL", author: "Firman Abdul Jabar", url: "https://html-dasar.netlify.app/" },
+    { title: "Media Interaktif Dengan Model Gamifikasi Pada Materi CSS Dasar", author: "Muhammad Agi Sahriza Daan Nur", url: "https://css-interaktif.netlify.app/" },
+    { title: "Media Interaktif Untuk Pembelajaran Topik Sistem Bilangan Kelas X SMK", author: "Bekti Utami", url: "https://sisbil.netlify.app/" },
+    { title: "Media Pembelajaran Berbasis Video Pada Materi Elektronika Dasar Untuk Siswa Kelas X TKJ", author: "Andrian Delvi Pratama", url: "https://elektronikadasar.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Gerbang Logika Dengan Model Drill And Practice Untuk Siswa SMK Kelas X Teknik Komputer Dan Jaringan", author: "Siti Rahmah", url: "https://gerbang-logika.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Operasi Aritmatika Dengan Model Tutorial Untuk Siswa Kelas X Teknik Komputer Dan Jaringan", author: "Rina Dwimadina", url: "https://operasi-logika-aritmatika.netlify.app/" },
+    { title: "Media Interaktif Pada Materi PPH Pasal 21 Kelas XI Dengan Metode Drill And Practice", author: "Mauizhatil Hasanah", url: "https://pph-pasal-21.netlify.app/" },
+    { title: "Media Interaktif Berbasis Hypermedia Pada Materi Instalasi Jaringan Komputer SMK Kelas X Dengan Metode Demonstrasi", author: "Akhmad Fudail", url: "https://instalasi-jaringan-komputer.netlify.app/menu/index.html" },
+    { title: "Media Interaktif Pada Materi Perangkat Eksternal Kelas X SMK Dengan Metode Demonstrasi", author: "Muhammad Naufal Addinnur", url: "https://xsmk-perangkat-eksternal.netlify.app/" },
+    { title: "Media Interaktif Pada Sistem Memori Komputer Untuk Siswa Kelas X SMK Dengan Metode Drill And Practice", author: "Nor Azizah", url: "https://memorikomputer.netlify.app/" },
+    { title: "Pengembangan Media Pembelajaran Interaktif Berbasis Web pada Materi Fungsi Agregasi Basis Data Dengan Metode Tutorial", author: "Hania Zahratunnisa", url: "https://fungsi-agregasi-basis-data.netlify.app/" }
+  ],
+
+  Lainnya: [
+    { title: "Media Interaktif Pada Materi Hukum Tajwid Nun Mati Dan Tanwin Dengan Metode Drill And Practice Untuk Siswa Kelas X", author: "Abdul Azis", url: "https://belajar-tajwid.netlify.app/" },
+    { title: "Pengembangan Media Pembelajaran Berbasis Web Dan Video Materi Sub Tema Ayam Dengan Model Make A Match Pada TK.A", author: "Mukarramah", url: "https://duniabinatang.netlify.app/" },
+    { title: "Media Interaktif Tema Binatang Untuk TK Kelompok B Dengan Metode Games", author: "Harliana Debriyanti", url: "https://mediapembelajarantktk1.netlify.app/" },
+    { title: "Media Interaktif Pada Pembelajaran Hukum Tajwid Mad Dengan Metode Drill And Practice", author: "Thari Maulida Noorsafitri", url: "https://hukum-mad.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Dasar-Dasar Pemrograman Python Dengan Metode Tutorial", author: "Ahmad Riduan", url: "https://python-dasar18.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Pemrograman Dasar C++ Dengan Metode Drill And Practice", author: "Aulia Rahmi", url: "https://basicprogrammingcpp.netlify.app/" },
+    { title: "Media Interaktif Pada Materi Ilmu Tajwid Mim Mati/Sukun Dengan Metode Drill And Practice", author: "Hasanuddin", url: "https://tajwid-mimmati.netlify.app/" },
+    { title: "Media Interaktif Topik Menentukan Akar Persamaan Tak Linier Secara Numerik", author: "Cahya Kamila Maulida", url: "https://numless.netlify.app/" },
+    { title: "Perancangan Sistem Informasi Penjualan Produk Elektronik Berbasis Web Dengan Metode Waterfall", author: "Samiaji Santoso", url: "https://hardware-kelas-vii-smp.netlify.app/" },
+    { title: "PENGEMBANGAN MEDIA PEMBELAJARAN INTERAKTIF BERBASIS WEB MATERI DASAR-DASAR PEMROGRAMAN PHP DENGAN MODEL TUTORIAL", author: "Ahmad Yogi", url: "https://mpi-php.web.app/" },
+    { title: "Pengembangan Lingkungan Pembelajaran Interaktif Berbasis Web untuk Pemrograman Turtle dengan Model Tutorial", author: "Khoyrur Roykhan", url: "https://bidawang-geometry-app.vercel.app/" },
+    { title: "Pengembangan Sistem Informasi Geografis (SIG) Persebaran Mahasiswa Pendidikan Komputer Universitas Lambung Mangkurat", author: "Alfika Nurfadia", url: "https://pilkom-gis.research-media.web.id/" },
+    { title: "Pengembangan Media Pembelajaran Interaktif Berbasis Web pada Materi DOM HTML dengan Model Tutorial", author: "Iif Alifah", url: "https://belajar-dom.research-media.web.id/" },
+    { title: "Pengembangan media pembelajaran interaktif berbasis game edukasi materi sistem komputer untuk kelas VII SMP Menggunakan Construct 2", author: "Julita Hasanah", url: "https://e-siskom.research-media.web.id/" },
+    { title: "Pengembangan Media Pembelajaran Interaktif Berbasis Web pada Materi Edge Detection dengan Model Tutorial", author: "Delphia Aryana", url: "http://edge-explorer.research-media.web.id/" },
+    { title: "Pengembangan Media Pembelajaran Interaktif Pada Materi Bilangan Bulat Kelas VII Dengan Metode Game Based Learning", author: " Muhammad Alfiannur", url: "https://integerquest.nekocode.my.id/" },
+  ]
+};
+
+
+function showCategory(category) {
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+
+    // tampilkan data
+    data[category].forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <h3>${item.title}</h3>
+        <div class="card-footer">
+          <span class="author">${item.author}</span>
+          <a href="${item.url}" class="btn-view" target="_blank">Lihat</a>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // handle active sidebar
+    document.querySelectorAll(".sidebar ul li a").forEach(link => {
+      link.classList.remove("active");
+    });
+    const current = [...document.querySelectorAll(".sidebar ul li a")]
+      .find(link => link.textContent.trim() === category);
+    if (current) current.classList.add("active");
+  }
+
+  // default tampilkan SD saat pertama kali
+  showCategory('SD');
+  </script>
+</body>
+</html>
